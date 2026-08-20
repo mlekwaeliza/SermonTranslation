@@ -1,0 +1,2 @@
+[console_scripts]
+swahili-dub = src.main:main

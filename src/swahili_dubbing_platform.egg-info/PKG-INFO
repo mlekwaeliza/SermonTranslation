@@ -1,0 +1,299 @@
+Metadata-Version: 2.4
+Name: swahili-dubbing-platform
+Version: 0.1.0
+Summary: AI-powered platform for translating and dubbing videos into Swahili
+Home-page: https://github.com/your-org/swahili-dubbing-platform
+Author: Swahili Dubbing Team
+Classifier: Development Status :: 3 - Alpha
+Classifier: Intended Audience :: Developers
+Classifier: Intended Audience :: Education
+Classifier: License :: OSI Approved :: MIT License
+Classifier: Operating System :: OS Independent
+Classifier: Programming Language :: Python :: 3
+Classifier: Programming Language :: Python :: 3.10
+Classifier: Programming Language :: Python :: 3.11
+Classifier: Topic :: Multimedia :: Video :: Conversion
+Classifier: Topic :: Scientific/Engineering :: Artificial Intelligence
+Requires-Python: >=3.10
+Description-Content-Type: text/markdown
+Requires-Dist: faster-whisper>=1.0.0
+Requires-Dist: ctranslate2>=4.0.0
+Requires-Dist: transformers>=4.35.0
+Requires-Dist: sentencepiece>=0.1.99
+Requires-Dist: protobuf>=3.20.0
+Requires-Dist: piper-tts>=1.0.0
+Requires-Dist: bark>=0.1.0
+Requires-Dist: librosa>=0.10.0
+Requires-Dist: soundfile>=0.12.0
+Requires-Dist: pydub>=0.25.0
+Requires-Dist: audioread>=3.0.0
+Requires-Dist: opencv-python>=4.8.0
+Requires-Dist: ffmpeg-python>=0.2.0
+Requires-Dist: yt-dlp>=2023.10.0
+Requires-Dist: pysrt>=1.1.0
+Requires-Dist: webvtt-py>=0.4.6
+Requires-Dist: numpy>=1.24.0
+Requires-Dist: scipy>=1.11.0
+Requires-Dist: torch>=2.0.0
+Requires-Dist: torchaudio>=2.0.0
+Requires-Dist: tqdm>=4.66.0
+Requires-Dist: loguru>=0.7.0
+Requires-Dist: pyyaml>=6.0.0
+Provides-Extra: dev
+Requires-Dist: pytest>=7.4.0; extra == "dev"
+Requires-Dist: black>=23.0.0; extra == "dev"
+Requires-Dist: flake8>=6.1.0; extra == "dev"
+Requires-Dist: mypy>=1.5.0; extra == "dev"
+Provides-Extra: lipsync
+Requires-Dist: wav2lip @ git+https://github.com/Rudrabha/Wav2Lip.git ; extra == "lipsync"
+Dynamic: author
+Dynamic: classifier
+Dynamic: description
+Dynamic: description-content-type
+Dynamic: home-page
+Dynamic: provides-extra
+Dynamic: requires-dist
+Dynamic: requires-python
+Dynamic: summary
+
+# Swahili Video Dubbing Platform
+
+AI-powered platform that translates and dubs videos into Swahili, eliminating language barriers by making high-quality educational and faith-based content accessible to millions of Swahili speakers.
+
+## Mission
+
+Make biblical teachings, theological education, and spiritual resources available to Tanzanians and Swahili-speaking communities who cannot fully understand English.
+
+## Features
+
+- 📹 **Video Import**: Local uploads & YouTube URLs (MP4, MOV, MKV, AVI)
+- 🎵 **Audio Extraction**: High-quality audio separation
+- 🎤 **Speech Recognition**: Accurate transcription with timestamps (Faster-Whisper)
+- 🌐 **Translation**: English to Swahili with theological accuracy (NLLB/MarianMT)
+- 🔊 **Text-to-Speech**: Natural Swahili voices (XTTS v2)
+- ⏱️ **Audio Synchronization**: Precise timing alignment
+- 📝 **Subtitles**: SRT, VTT, ASS formats (dual-language support)
+- 🎬 **Video Rendering**: High-resolution dubbed output
+
+## Quick Start
+
+```bash
+# Install dependencies
+pip install -e .
+
+# Run the pipeline
+python src/main.py --input video.mp4 --output output/dubbed.mp4 --target-language sw
+
+# Or with YouTube URL
+python src/main.py --input "https://youtube.com/watch?v=..." --output output/dubbed.mp4
+```
+
+## Architecture
+
+```
+┌─────────────┐     ┌──────────────┐     ┌─────────────┐
+│ Video Input │ ──► │ Audio Extract│ ──► │     ASR     │
+└─────────────┘     └──────────────┘     └─────────────┘
+                                                │
+                                                ▼
+┌─────────────┐     ┌──────────────┐     ┌─────────────┐
+│   Export    │ ◄── │   Render     │ ◄── │    Sync     │
+└─────────────┘     └──────────────┘     └─────────────┘
+                                                ▲
+┌─────────────┐     ┌──────────────┐     ┌─────────────┐
+│ Subtitles   │ ◄── │     TTS      │ ◄── │ Translation │
+└─────────────┘     └──────────────┘     └─────────────┘
+```
+
+## Core Components
+
+| Component | Technology | Purpose |
+|-----------|------------|---------|
+| ASR | Faster-Whisper large-v3 | Speech-to-text with Swahili support |
+| Translation | NLLB-200 / MarianMT | English→Swahili with context preservation |
+| TTS | XTTS v2 | Natural Swahili speech generation |
+| Lip Sync | Wav2Lip / VideoReTalking | Visual synchronization |
+| Subtitles | whisperX | Word-level timestamp alignment |
+
+## Installation
+
+### Prerequisites
+
+- Python 3.10+
+- CUDA-compatible GPU (recommended)
+- FFmpeg
+- 16GB+ RAM (32GB recommended)
+
+### Setup
+
+```bash
+# Clone repository
+git clone <repository-url>
+cd swahili-dubbing-platform
+
+# Create virtual environment
+python -m venv venv
+source venv/bin/activate  # Linux/Mac
+# or
+venv\Scripts\activate  # Windows
+
+# Install dependencies
+pip install -e .
+
+# Download models (first run will auto-download)
+python src/utils/download_models.py
+```
+
+## Configuration
+
+Edit `config/config.yaml` to customize:
+
+- Model paths
+- GPU settings
+- Output formats
+- Voice preferences
+- Translation options
+
+## Usage Examples
+
+### Basic Translation
+
+```bash
+python src/main.py \
+  --input sermon.mp4 \
+  --output sermon_swahili.mp4 \
+  --target-language sw
+```
+
+### With Custom Voice
+
+```bash
+python src/main.py \
+  --input sermon.mp4 \
+  --output sermon_swahili.mp4 \
+  --voice male_narrator \
+  --speed 1.0
+```
+
+### Generate Subtitles Only
+
+```bash
+python src/main.py \
+  --input sermon.mp4 \
+  --subtitles-only \
+  --subtitle-languages en sw
+```
+
+### Batch Processing
+
+```bash
+python src/main.py \
+  --input-dir ./videos \
+  --output-dir ./output \
+  --batch-size 5
+```
+
+## Project Structure
+
+```
+swahili-dubbing-platform/
+├── config/                 # Configuration files
+│   └── config.yaml
+├── data/                   # Temporary processing data
+├── models/                 # Downloaded AI models
+├── output/                 # Final dubbed videos
+├── logs/                   # Application logs
+├── src/                    # Source code
+│   ├── main.py            # Entry point
+│   ├── pipeline.py        # Main processing pipeline
+│   ├── video_import/      # Video input handling
+│   ├── audio_extraction/  # Audio separation
+│   ├── asr/               # Speech recognition
+│   ├── translation/       # Language translation
+│   ├── tts/               # Text-to-speech
+│   ├── synchronization/   # Audio sync
+│   ├── subtitles/         # Subtitle generation
+│   ├── rendering/         # Video output
+│   └── utils/             # Utilities
+├── tests/                  # Test suite
+├── requirements.txt        # Python dependencies
+├── setup.py               # Package installation
+└── README.md              # This file
+```
+
+## Hardware Requirements
+
+### Minimum (MVP)
+- GPU: RTX 3060 12GB
+- RAM: 16GB
+- Storage: 100GB SSD
+- Processing: ~30 min per hour of video
+
+### Recommended (Production)
+- GPU: RTX 4090 24GB or A100 40GB
+- RAM: 32-64GB
+- Storage: 500GB NVMe SSD
+- Processing: ~5-15 min per hour of video
+
+## Roadmap
+
+### Phase 1: MVP (Months 1-3)
+- [x] Technical research completed
+- [ ] Basic pipeline implementation
+- [ ] Single video translation
+- [ ] English → Swahili support
+- [ ] Basic subtitle generation
+
+### Phase 2: Enhanced Quality (Months 4-6)
+- [ ] Theological glossary integration
+- [ ] Voice selection options
+- [ ] Improved audio synchronization
+- [ ] Batch processing
+- [ ] Web interface prototype
+
+### Phase 3: Production Ready (Months 7-9)
+- [ ] Lip synchronization
+- [ ] Multiple African languages
+- [ ] Cloud deployment
+- [ ] API access
+- [ ] User authentication
+
+### Phase 4: Advanced Features (Months 10-12)
+- [ ] Real-time translation
+- [ ] Voice cloning (with consent)
+- [ ] Mobile application
+- [ ] Team collaboration
+- [ ] Translation memory
+
+## License
+
+This project uses various open-source models with different licenses:
+- Faster-Whisper: MIT License
+- NLLB-200: CC-BY-NC-4.0 (non-commercial) / Apache 2.0 variants
+- XTTS: Coqui Public Model License
+- Wav2Lip: MIT License
+
+See individual component licenses for details.
+
+## Contributing
+
+Contributions welcome! Please read our contributing guidelines before submitting PRs.
+
+Special focus areas:
+- Swahili language improvements
+- Theological terminology accuracy
+- Additional African language support
+- Performance optimizations
+
+## Acknowledgments
+
+This project builds upon excellent open-source work from:
+- OpenAI (Whisper)
+- Meta AI (NLLB, Wav2Lip)
+- Coqui AI (TTS)
+- Microsoft (VibeVoice research)
+- Hugging Face community
+
+## Contact
+
+For questions, suggestions, or collaborations related to making educational and faith-based content accessible to Swahili-speaking communities.

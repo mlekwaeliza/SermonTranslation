@@ -1,0 +1,24 @@
+WEBVTT
+Kind: captions
+Language: sw
+
+STYLE
+::cuedata {
+  font-family: Arial;
+  font-size: 24px;
+  background-color: rgba(0, 0, 0, 0.7);
+  color: white;
+  text-shadow: 2px 2px 4px black;
+}
+.original {
+  color: #aaa;
+  font-size: 18px;
+}
+.translated {
+  color: white;
+  font-weight: bold;
+}
+
+00:00:00.000 --> 00:00:03.000
+Hello
+
