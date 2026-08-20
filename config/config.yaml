@@ -1,0 +1,132 @@
+# Swahili Video Dubbing Platform Configuration
+
+# Application Settings
+app:
+  name: "Swahili Dubbing Platform"
+  version: "0.1.0"
+  debug: false
+  log_level: "INFO"
+
+# Hardware Settings
+hardware:
+  device: "cuda"  # cuda, cpu, or mps (for Apple Silicon)
+  gpu_id: 0
+  compute_type: "float16"  # float16, int8, or float32
+  num_workers: 4
+
+# Model Paths (leave empty for auto-download)
+models:
+  asr:
+    model_name: "Systran/faster-whisper-large-v3"
+    local_path: ""  # Auto-downloads to models/asr/
+  translation:
+    model_name: "facebook/nllb-200-distilled-600M"  # or Helsinki-NLP/opus-mt-en-sw
+    local_path: ""  # Auto-downloads to models/translation/
+  tts:
+    model_name: "tts_models/multilingual/multi-dataset/xtts_v2"
+    local_path: ""  # Auto-downloads to models/tts/
+  lipsync:
+    model_name: "wav2lip"
+    local_path: ""  # Auto-downloads to models/lipsync/
+
+# ASR (Automatic Speech Recognition) Settings
+asr:
+  language: "en"  # Source language
+  task: "transcribe"  # transcribe or translate
+  beam_size: 5
+  vad_filter: true
+  vad_parameters:
+    threshold: 0.5
+    min_speech_duration_ms: 250
+    max_speech_duration_s: 15000
+  word_timestamps: true
+
+# Translation Settings
+translation:
+  source_language: "eng_Latn"  # NLLB language code for English
+  target_language: "swh_Latn"  # NLLB language code for Swahili
+  max_length: 512
+  num_beams: 5
+  do_sample: false
+  temperature: 1.0
+  
+  # Custom theological glossary (optional)
+  glossary_path: "config/theological_glossary.json"
+  preserve_scripture_refs: true
+  preserve_names: true
+
+# Text-to-Speech Settings
+tts:
+  speaker_wav: ""  # Path to reference audio for voice cloning (optional)
+  language: "sw"  # Swahili
+  speed: 1.0  # Speaking rate multiplier
+  
+  # Voice options (if using multi-speaker model)
+  speaker: ""  # Leave empty for default
+  
+  # Audio quality
+  sample_rate: 22050
+  volume_normalization: true
+
+# Audio Synchronization Settings
+synchronization:
+  method: "dynamic_time_warping"  # dynamic_time_warping, stretch, or pause_adjustment
+  min_pause_duration: 0.3  # seconds
+  max_pause_duration: 1.5  # seconds
+  crossfade_duration: 0.1  # seconds
+  normalize_audio: true
+  target_loudness: -16  # LUFS
+
+# Subtitle Settings
+subtitles:
+  enabled: true
+  formats: ["srt", "vtt"]  # srt, vtt, ass
+  languages: ["en", "sw"]  # Generate subtitles in these languages
+  dual_language: false  # Show both languages simultaneously
+  font_size: 24
+  font_color: "white"
+  background_color: "black"
+  position: "bottom"
+
+# Video Rendering Settings
+rendering:
+  output_format: "mp4"
+  video_codec: "h264"
+  audio_codec: "aac"
+  video_bitrate: "5M"
+  audio_bitrate: "192k"
+  resolution: "original"  # original, 1080p, 720p, etc.
+  fps: "original"
+  
+  # Audio track options
+  keep_original_audio: false  # Keep original audio as secondary track
+  audio_track_label: "Swahili"
+
+# Video Import Settings
+video_import:
+  supported_formats: ["mp4", "mov", "mkv", "avi", "webm"]
+  max_file_size_gb: 10
+  youtube:
+    preferred_quality: "1080p"
+    audio_format: "best"
+
+# Processing Pipeline Settings
+pipeline:
+  batch_size: 1
+  temp_dir: "data/temp"
+  cleanup_temp: true
+  progress_bar: true
+  save_intermediate: false  # Save intermediate results for debugging
+
+# Output Settings
+output:
+  directory: "output"
+  filename_pattern: "{original_name}_{target_lang}_dubbed.{ext}"
+  create_subdirs: true
+
+# Logging Settings
+logging:
+  level: "INFO"
+  file: "logs/app.log"
+  console: true
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"

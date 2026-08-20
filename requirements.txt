@@ -1,0 +1,50 @@
+# Core dependencies
+faster-whisper>=1.0.0
+ctranslate2>=4.0.0
+
+# Translation
+transformers>=4.35.0
+sentencepiece>=0.1.99
+protobuf>=3.20.0
+
+# Text-to-Speech (optional - install manually if needed)
+# TTS>=0.21.0  # Requires manual installation: pip install TTS
+# coqui-tts>=0.21.0
+
+# Alternative TTS options (easier to install)
+piper-tts>=1.0.0  # Lightweight, good Swahili support
+bark>=0.1.0  # Expressive speech generation
+
+# Audio processing
+librosa>=0.10.0
+soundfile>=0.12.0
+pydub>=0.25.0
+audioread>=3.0.0
+
+# Video processing
+opencv-python>=4.8.0
+ffmpeg-python>=0.2.0
+yt-dlp>=2023.10.0
+
+# Subtitle generation
+pysrt>=1.1.0
+webvtt-py>=0.4.6
+
+# Alignment and synchronization
+numpy>=1.24.0
+scipy>=1.11.0
+
+# Utilities
+torch>=2.0.0
+torchaudio>=2.0.0
+tqdm>=4.66.0
+loguru>=0.7.0
+pyyaml>=6.0.0
+
+# Optional: Lip synchronization (install separately if needed)
+# wav2lip @ git+https://github.com/Rudrabha/Wav2Lip.git
+
+# Development dependencies (optional)
+# pytest>=7.4.0
+# black>=23.0.0
+# flake8>=6.1.0
